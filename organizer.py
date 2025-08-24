@@ -23,20 +23,21 @@ ext_map = {
 }
 
 # Create folders if they don't exist
-for folder in set(ext_map.values()):
-    folder_path = os.path.join(folder_to_sort, folder)
-    os.makedirs(folder_path, exist_ok=True)
+# for folder in set(ext_map.values()):
+#     folder_path = os.path.join(folder_to_sort, folder)
+#     os.makedirs(folder_path, exist_ok=True)
 
 for filename in os.listdir(folder_to_sort):
     file_path = os.path.join(folder_to_sort, filename)
     if os.path.isdir(file_path):
         continue  # Skip directories
     _, ext = os.path.splitext(filename)
-    print(ext)
     ext = ext.lower()
     folder_name = ext_map.get(ext)
     if folder_name:
         dest_folder = os.path.join(folder_to_sort, folder_name)
+        if not os.path.exists(dest_folder):
+            os.makedirs(dest_folder)
         try:
             shutil.move(file_path, dest_folder)
             print(f'Moved: {filename} -> {folder_name}')
